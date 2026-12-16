@@ -1,10 +1,10 @@
-# Migrating from the CVXPY alpha (0.1.0a1) to 0.1.0a2
+# Migrating from the CVXPY alpha (0.1.0a1) to 0.2.0
 
-0.1.0a2 is an **intentional breaking change** to model construction. The tensor
+0.2.0 is an **intentional breaking change** to model construction. The tensor
 calling convention, `Evaluation.cost` and `Evaluation.marginal` are unchanged.
 CVXPY is no longer used or installed, and no compatibility layer is provided.
 
-| alpha (CVXPY) | 0.1.0a2 (native cuOpt) |
+| alpha (CVXPY) | 0.2.0 (native cuOpt) |
 |---|---|
 | `cp.Problem(cp.Minimize(...), constraints)` | `Problem(...)`, `addVariable`, `addConstraint`, `setObjective(..., sense=MINIMIZE)` |
 | `cp.Parameter()` in a constraint rhs, `inputs={"d": param}` | `inputs={"d": dp.rhs(row)}` |
@@ -18,7 +18,7 @@ CVXPY is no longer used or installed, and no compatibility layer is provided.
 | `_cuopt.py` via CVXPY, Clarabel substituted in CPU tests | direct `DataModel`/`Solve`; test-only reference executor kept in `tests/` |
 | `layer(demand=..., order=...)` → `out.cost`, `out.marginal` | unchanged |
 
-New in 0.1.0a2: `dp.output`, `SolveInfo`, `SolverOptions` (`chunk_size`,
+New in 0.2.0: `dp.output`, `SolveInfo`, `SolverOptions` (`chunk_size`,
 `diagnose_failures`, `time_limit`, `sequence_reuse`), the exception hierarchy, and
 `dualpolicy-doctor`.
 

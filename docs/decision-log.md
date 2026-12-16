@@ -5,10 +5,11 @@
    no `starter/`, archive, tests or `acceptance_newsvendor.py`. DualPolicy was
    implemented from the contract. `acceptance_newsvendor.py` was created from
    addendum Section 2.
-2. **Version 0.1.0a2.** The scaffold's `0.1.0` was uv's placeholder and was never
+2. **Version.** Built and validated as `0.1.0a2`; renumbered to **`0.2.0`** by the
+   maintainer for the first public release (MIT license chosen at the same time).
+   Historical note: the scaffold's `0.1.0` was uv's placeholder and was never
    released. The contract targets the alpha series, so `0.1.0a2` was chosen even
-   though it sorts below `0.1.0` under PEP 440. Maintainer decision: keep
-   `0.1.0a2`, or move to e.g. `0.1.1a1` if `0.1.0` was ever distributed.
+   though it sorts below `0.1.0` under PEP 440; `0.2.0` resolves that ordering.
 3. **Python ≥ 3.11 instead of ≥ 3.15.** CVXPY (original plan) had no cp315 wheels,
    and cuOpt 26.10 supports Python ≤ 3.14. `.python-version` is now 3.13. The
    scaffold's `.venv` (3.15) was left untouched; development used `.envs/`.
@@ -53,3 +54,6 @@
 17. **The hydrogen example's renewable limit** is written as
     `renew + spill == wind` (an equality rhs, reuse-friendly), and its equivalence
     with `renew <= wind` is tested.
+18. **MIT license** (maintainer decision), declared with PEP 639 metadata
+    (`license = "MIT"`, `license-files`) and no license classifier, since PEP 639
+    disallows combining the two.

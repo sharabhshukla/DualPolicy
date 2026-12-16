@@ -1,7 +1,7 @@
 # Build the distributions and upload them to PyPI with Trusted Publishing (OIDC).
 #
 # Triggers
-#   * Publishing a GitHub Release (tag "v<version>", e.g. v0.1.0a2) -> PyPI.
+#   * Publishing a GitHub Release (tag "v<version>", e.g. v0.2.0) -> PyPI.
 #   * Manual "Run workflow" -> TestPyPI (default) or PyPI.
 # Ordinary pushes and pull requests never upload anything.
 #

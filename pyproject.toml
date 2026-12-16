@@ -1,13 +1,13 @@
 [project]
 name = "dualpolicy"
-version = "0.1.0a2"
+version = "0.2.0"
 description = "Differentiable optimal-value layers for PyTorch: train policies on realized costs of parametric LP/convex-QP problems solved with NVIDIA cuOpt."
 readme = "README.md"
 authors = [
     { name = "Sharabh Shukla", email = "sharabh2019@gmail.com" }
 ]
-# License metadata intentionally omitted: no license has been chosen by the
-# maintainer yet (see RELEASING.md, "Release blockers").
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 keywords = ["optimization", "pytorch", "cuopt", "nvidia", "linear-programming", "quadratic-programming", "decision-focused-learning", "operations-research"]
 classifiers = [
@@ -33,6 +33,12 @@ dependencies = [
     "scipy>=1.13",
     "torch>=2.6",
 ]
+
+[project.urls]
+Homepage = "https://github.com/sharabhshukla/DualPolicy"
+Repository = "https://github.com/sharabhshukla/DualPolicy"
+Issues = "https://github.com/sharabhshukla/DualPolicy/issues"
+Changelog = "https://github.com/sharabhshukla/DualPolicy/blob/main/CHANGELOG.md"
 
 [project.optional-dependencies]
 # NVIDIA cuOpt for CUDA 13. Its dependencies are hosted on

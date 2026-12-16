@@ -14,7 +14,7 @@ out = layer(demand=demand_batch, order=policy(features).squeeze(-1))
 out.cost.mean().backward()
 ```
 
-> **Status: 0.1.0a2 alpha, built locally and not published to any package index.**
+> **Status: 0.2.0 (alpha quality), MIT licensed. Not yet published to PyPI.**
 > Validated on one NVIDIA RTX 500 Ada (Laptop) GPU with cuOpt 26.10.1 (CUDA 13).
 > See [docs/validation-report.md](docs/validation-report.md).
 
@@ -56,14 +56,14 @@ per environment. Python 3.11–3.14 (cuOpt 26.10 supports ≤ 3.14).
 
 ```bash
 python3.13 -m venv .venv && . .venv/bin/activate
-pip install dist/dualpolicy-0.1.0a2-py3-none-any.whl "cuopt-cu13==26.10.*" \
+pip install dist/dualpolicy-0.2.0-py3-none-any.whl "cuopt-cu13==26.10.*" \
     --extra-index-url https://pypi.nvidia.com
 dualpolicy-doctor          # versions + one real cuOpt solve with a known answer
 ```
 
 PyPI's default Linux `torch` 2.15 wheels are CUDA 13.2 builds, which matches
 `cuopt-cu13`. If cuOpt is already installed (conda, NGC container), install only
-`pip install dist/dualpolicy-0.1.0a2-py3-none-any.whl`: cuOpt is deliberately not a
+`pip install dist/dualpolicy-0.2.0-py3-none-any.whl`: cuOpt is deliberately not a
 hard dependency, so pip will not replace it.
 
 **Future PyPI users (not available yet: the package has not been published):**
@@ -196,5 +196,4 @@ Physical constraints are never softened automatically.
 
 ## License
 
-No license has been chosen yet; see [RELEASING.md](RELEASING.md). Until the
-maintainer adds one, no license is granted.
+MIT; see [LICENSE](LICENSE).

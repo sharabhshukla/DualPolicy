@@ -7,14 +7,12 @@ is unclaimed on PyPI and TestPyPI.
 
 ## Release blockers (maintainer decisions)
 
-1. **License.** None has been chosen, so no LICENSE file or license metadata
-   exists. Add one before any distribution.
-2. **Project URLs / maintainer metadata.** Homepage, repository and issue tracker
-   are not set. The author entry comes from the original scaffold.
-3. **Name ownership.** Check whether `dualpolicy` is free on PyPI and register it
-   under the maintainer's account. Availability does not imply ownership.
-4. **Version.** `0.1.0a2` sorts below the scaffold's `0.1.0` (never released);
-   confirm. See docs/decision-log.md.
+1. ~~License~~: resolved, MIT (`LICENSE`, `license = "MIT"`).
+2. ~~Project URLs~~: resolved, GitHub repository, issues and changelog.
+3. **Name ownership.** `dualpolicy` was unclaimed on PyPI and TestPyPI on
+   2026-12-16. It is claimed by the first successful upload (or reserved by a
+   pending trusted publisher); availability does not imply ownership.
+4. ~~Version~~: resolved, `0.2.0`.
 5. **GPU validation on release hardware.** Run the strict GPU suite on the
    target GPU and driver (one laptop GPU has been validated so far).
 
@@ -41,7 +39,7 @@ suite against the built wheel on Python 3.11 and 3.13, then uploads with PyPI
 
 | trigger | uploads to |
 |---|---|
-| publish a GitHub Release tagged `v<version>` (e.g. `v0.1.0a2`) | PyPI |
+| publish a GitHub Release tagged `v<version>` (e.g. `v0.2.0`) | PyPI |
 | Actions → release → Run workflow → `testpypi` (default) | TestPyPI |
 | Actions → release → Run workflow → `pypi` | PyPI |
 

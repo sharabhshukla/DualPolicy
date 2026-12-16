@@ -1,4 +1,10 @@
-# Validation report: DualPolicy 0.1.0a2 (local build, not published)
+# Validation report: DualPolicy 0.2.0 (not yet published)
+
+The implementation was validated as 0.1.0a2 and renumbered to 0.2.0 (MIT
+license, project URLs, two typing-only fixes for numpy 2.5 stubs). The 0.2.0
+distributions were rebuilt and re-verified on the same hardware; rows below marked
+0.2.0 come from that re-run. Benchmark JSON files record the 0.1.0a2 build that
+was timed.
 
 Date: 2026-12-16. Everything below was run on one machine. "GPU evidence" means
 an actual NVIDIA cuOpt solve on the GPU. CPU-reference results (test-only
@@ -21,7 +27,7 @@ Clarabel oracle or synthetic test doubles) are labelled separately and are
 
 ## Distributions
 
-`dist/dualpolicy-0.1.0a2-py3-none-any.whl` and `dist/dualpolicy-0.1.0a2.tar.gz`; checksums in
+`dist/dualpolicy-0.2.0-py3-none-any.whl` and `dist/dualpolicy-0.2.0.tar.gz`; checksums in
 `dist/SHA256SUMS` (kept outside the sdist, which contains this report).
 
 * Built from a clean copy of the tree (no envs, IDE files or caches) with
@@ -44,10 +50,10 @@ Clarabel oracle or synthetic test doubles) are labelled separately and are
 | suite | where | passed | failed | skipped | notes |
 |---|---|---|---|---|---|
 | ruff check / ruff format --check / mypy | dev env | clean | 0 | – | 15 source files type-checked |
-| full suite, dev env (editable) | real GPU + CPU | 135 | 0 | 0 | 28 GPU-marked tests, 107 CPU/native |
-| full suite **from the sdist**, against the **installed wheel** in a clean env, outside the tree, `DUALPOLICY_REQUIRE_GPU=1` | real GPU + CPU | 135 | 0 | 0 | an earlier run found one test assuming a checkout (`test_version_single_source`); fixed |
+| 0.2.0 full suite, dev env (editable), `DUALPOLICY_REQUIRE_GPU=1` | real GPU + CPU | 136 | 0 | 0 | 28 GPU-marked tests, 108 CPU/native |
+| 0.2.0 full suite **from the sdist**, against the **installed wheel** in a clean env, outside the tree, `DUALPOLICY_REQUIRE_GPU=1` | real GPU + CPU | 136 | 0 | 0 | an earlier run found one test assuming a checkout (`test_version_single_source`); fixed |
 | CPU suite on **minimum versions**: Python 3.11.14, torch 2.6.0+cpu, numpy 2.0.2, scipy 1.13.1, no cuOpt, installed wheel (run before the real unbounded-LP GPU test was added) | CPU only (CPU reference / test doubles) | 80 | 0 | 27 | 26 native tests skip (cuOpt not importable), 1 needs CUDA; `DUALPOLICY_REQUIRE_GPU=1` correctly refuses to start |
-| acceptance_newsvendor.py (installed wheel, run from /tmp) | real GPU | PASS | – | – | costs [12, 31], marginals [3, −5], weighted 26.25, grad −3 |
+| acceptance_newsvendor.py (0.2.0 installed wheel, run outside the tree) | real GPU | PASS | – | – | costs [12, 31], marginals [3, −5], weighted 26.25, grad −3 |
 | `dualpolicy-doctor` (clean env) | real GPU | OK | – | – | cost 4.0, grad −1.0 as expected |
 | CI workflows (`.github/workflows`) | GitHub | – | – | – | **not run** (no remote; not pushed) |
 | other GPUs/drivers, cuopt-cu12, Python 3.12/3.14 | – | – | – | – | **not run** |
@@ -107,5 +113,5 @@ Every timed mode was first validated numerically (gaps ≤ 2e-7).
 * **CI**: the CPU workflow passes on GitHub (lint, dist, tests on 3.11/3.13). The
   GPU workflow needs a self-hosted `gpu-trusted` runner. The release workflow
   uploads only on a published GitHub Release or a manual run and has not run yet.
-* **Release blockers**: no license, no project URLs, PyPI name not registered,
-  version ordering versus the scaffold's 0.1.0. See RELEASING.md.
+* **Release status**: MIT license and project URLs set; PyPI name unclaimed as of
+  2026-12-16 (claimed by the first upload). See RELEASING.md.

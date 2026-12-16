@@ -81,3 +81,9 @@ def test_requirements_have_no_alternate_solver():
     assert not any(
         n in " ".join(reqs).lower() for n in ("cvxpy", "osqp", "clarabel", "highspy", "scs")
     )
+
+
+def test_license_metadata():
+    meta = metadata.metadata("dualpolicy")
+    assert meta.get("License-Expression") == "MIT"
+    assert "LICENSE" in (meta.get_all("License-File") or [])
