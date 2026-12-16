@@ -26,6 +26,8 @@ All notable changes. Versions follow PEP 440.
   multiperiod two-product logistics (GRU, closed-loop stage evaluator).
 - `dualpolicy-doctor`, benchmark harness, CPU and strict GPU test suites,
   acceptance script, CI and release runbook.
+- Release workflow: builds the wheel/sdist on Linux, tests the built wheel and
+  uploads to PyPI (GitHub Release) or TestPyPI (manual) via Trusted Publishing.
 
 ## 0.1.0a1
 - CVXPY-based alpha (historical; its sources were not part of this checkout).

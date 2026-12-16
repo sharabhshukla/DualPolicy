@@ -104,7 +104,8 @@ Every timed mode was first validated numerically (gaps ≤ 2e-7).
 * **LP degeneracy**: returned multipliers are valid subgradients, not unique.
 * **Convexity certification** of large non-diagonally-dominant Hessians uses
   Lanczos and may refuse a convex model rather than accept it unverified.
-* **CI** is written but has never run. The release workflow's publish step is
-  disabled.
+* **CI**: the CPU workflow passes on GitHub (lint, dist, tests on 3.11/3.13). The
+  GPU workflow needs a self-hosted `gpu-trusted` runner. The release workflow
+  uploads only on a published GitHub Release or a manual run and has not run yet.
 * **Release blockers**: no license, no project URLs, PyPI name not registered,
   version ordering versus the scaffold's 0.1.0. See RELEASING.md.
