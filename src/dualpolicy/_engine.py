@@ -209,7 +209,7 @@ def check_and_extract(
     AtY = (model.A.T @ Y.T).T
     GtZ = (model.G.T @ Z.T).T
     r = PX + q + AtY + GtZ
-    scale = 1.0 + np.maximum.reduce([_rowmax(PX), _rowmax(q), _rowmax(AtY), _rowmax(GtZ)])
+    scale = 1.0 + np.max(np.stack([_rowmax(PX), _rowmax(q), _rowmax(AtY), _rowmax(GtZ)]), axis=0)
     r_pos = np.maximum(r, 0.0)
     r_neg = np.maximum(-r, 0.0)
     unexplained = np.where(has_lb[None, :], 0.0, r_pos) + np.where(has_ub[None, :], 0.0, r_neg)

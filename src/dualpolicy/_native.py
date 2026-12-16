@@ -166,7 +166,7 @@ def snapshot(model: Any) -> NativeSnapshot:
         coeffs = _need(con, "vindex_coeff_dict", "Constraint")
         cols = np.fromiter(coeffs.keys(), dtype=np.int64, count=len(coeffs))
         vals = np.fromiter(coeffs.values(), dtype=np.float64, count=len(coeffs))
-        if cols.size and (cols.min() < 0 or cols.max() >= n):
+        if cols.size and (int(np.min(cols)) < 0 or int(np.max(cols)) >= n):
             raise ModelStructureError(f"Constraint '{cname}' references unknown variables.")
         if not np.all(np.isfinite(vals)):
             raise ModelStructureError(f"Constraint '{cname}' has non-finite coefficients.")
