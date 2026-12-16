@@ -1,4 +1,4 @@
-# Validation report: DualPolicy 0.2.0 (not yet published)
+# Validation report: DualPolicy 0.2.0 (published to PyPI 2026-12-16)
 
 The implementation was validated as 0.1.0a2 and renumbered to 0.2.0 (MIT
 license, project URLs, two typing-only fixes for numpy 2.5 stubs). The 0.2.0
@@ -112,6 +112,8 @@ Every timed mode was first validated numerically (gaps ≤ 2e-7).
   Lanczos and may refuse a convex model rather than accept it unverified.
 * **CI**: the CPU workflow passes on GitHub (lint, dist, tests on 3.11/3.13). The
   GPU workflow needs a self-hosted `gpu-trusted` runner. The release workflow
-  uploads only on a published GitHub Release or a manual run and has not run yet.
-* **Release status**: MIT license and project URLs set; PyPI name unclaimed as of
-  2026-12-16 (claimed by the first upload). See RELEASING.md.
+  published 0.2.0 from GitHub Release `v0.2.0` (build and CPU tests passed first).
+* **Release status**: on PyPI; the uploaded wheel and sdist have the same SHA-256
+  as the locally verified files. A fresh environment installed
+  `dualpolicy[cu13]==0.2.0` from PyPI and passed `dualpolicy-doctor` and the
+  acceptance script on the GPU. See RELEASING.md.

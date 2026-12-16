@@ -2,7 +2,7 @@
 
 All notable changes. Versions follow PEP 440.
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-16)
 
 Released under the MIT license. Same feature set as the 0.1.0a2 build below,
 renumbered for the first public release; project URLs added.

@@ -123,5 +123,6 @@ python -m pytest -m "not gpu"                      # CPU suite
 DUALPOLICY_REQUIRE_GPU=1 python -m pytest -m gpu   # strict GPU suite
 ```
 
-As a future PyPI user (not published yet), only the installed package and your
-own script are needed: `python my_problem.py`.
+As a PyPI user, only the installed package (`pip install "dualpolicy[cu13]"
+--extra-index-url https://pypi.nvidia.com`) and your own script are needed:
+`python my_problem.py`.

@@ -14,7 +14,7 @@ out = layer(demand=demand_batch, order=policy(features).squeeze(-1))
 out.cost.mean().backward()
 ```
 
-> **Status: 0.2.0 (alpha quality), MIT licensed. Not yet published to PyPI.**
+> **Status: 0.2.0 (alpha quality), MIT licensed, [on PyPI](https://pypi.org/project/dualpolicy/).**
 > Validated on one NVIDIA RTX 500 Ada (Laptop) GPU with cuOpt 26.10.1 (CUDA 13).
 > See [docs/validation-report.md](docs/validation-report.md).
 
@@ -52,22 +52,20 @@ DualPolicy is a pure-Python wheel. Solving requires Linux, an NVIDIA GPU (Volta 
 newer) and a driver supporting CUDA 13 (driver ≥ 580). Use one CUDA variant
 per environment. Python 3.11–3.14 (cuOpt 26.10 supports ≤ 3.14).
 
-**From a local build (verified):**
-
 ```bash
 python3.13 -m venv .venv && . .venv/bin/activate
-pip install dist/dualpolicy-0.2.0-py3-none-any.whl "cuopt-cu13==26.10.*" \
-    --extra-index-url https://pypi.nvidia.com
+pip install "dualpolicy[cu13]" --extra-index-url https://pypi.nvidia.com
 dualpolicy-doctor          # versions + one real cuOpt solve with a known answer
 ```
 
-PyPI's default Linux `torch` 2.15 wheels are CUDA 13.2 builds, which matches
-`cuopt-cu13`. If cuOpt is already installed (conda, NGC container), install only
-`pip install dist/dualpolicy-0.2.0-py3-none-any.whl`: cuOpt is deliberately not a
-hard dependency, so pip will not replace it.
+The `[cu13]` extra installs NVIDIA cuOpt for CUDA 13; its dependencies live on
+`pypi.nvidia.com`, hence the extra index. PyPI's default Linux `torch` 2.15 wheels
+are CUDA 13.2 builds, which matches `cuopt-cu13`. If cuOpt is already installed
+(conda, NGC container), use plain `pip install dualpolicy`: cuOpt is deliberately
+not a hard dependency, so pip will not replace it. Do not upgrade numpy past what
+cuOpt's numba dependency allows (numba requires numpy ≤ 2.4 as of cuOpt 26.10).
 
-**Future PyPI users (not available yet: the package has not been published):**
-`pip install "dualpolicy[cu13]" --extra-index-url https://pypi.nvidia.com`.
+From a checkout: `pip install .` or a locally built wheel from `dist/`.
 
 **Diagnosing problems:** `dualpolicy-doctor` prints Python/torch/CUDA/cuOpt versions
 and runs a tiny solve. `import dualpolicy` never imports cuOpt or initialises CUDA.

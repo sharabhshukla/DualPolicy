@@ -2,16 +2,16 @@
 
 Publication is **automated but release-gated**: `.github/workflows/release.yml`
 uploads only when a GitHub Release is published or the workflow is run
-manually. As of 2026-12-16 nothing has been uploaded and the name `dualpolicy`
-is unclaimed on PyPI and TestPyPI.
+manually. **0.2.0 was published to PyPI on 2026-12-16** through this workflow
+(https://pypi.org/project/dualpolicy/); the PyPI files are byte-identical to the
+locally verified build.
 
 ## Release blockers (maintainer decisions)
 
 1. ~~License~~: resolved, MIT (`LICENSE`, `license = "MIT"`).
 2. ~~Project URLs~~: resolved, GitHub repository, issues and changelog.
-3. **Name ownership.** `dualpolicy` was unclaimed on PyPI and TestPyPI on
-   2026-12-16. It is claimed by the first successful upload (or reserved by a
-   pending trusted publisher); availability does not imply ownership.
+3. ~~Name ownership~~: resolved, `dualpolicy` is owned on PyPI (first upload
+   2026-12-16); the trusted publisher is now active for the project.
 4. ~~Version~~: resolved, `0.2.0`.
 5. **GPU validation on release hardware.** Run the strict GPU suite on the
    target GPU and driver (one laptop GPU has been validated so far).
