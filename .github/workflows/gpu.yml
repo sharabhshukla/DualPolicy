@@ -1,11 +1,9 @@
-# Trusted GPU verification. Runs only on maintainer dispatch (or on pushes to main)
-# on a dedicated self-hosted runner labelled `gpu-trusted`. Never runs fork PR code.
-# No secrets are used.
+# Trusted GPU verification on a dedicated self-hosted runner labelled
+# `gpu-trusted`. Manual only (Actions -> gpu -> Run workflow), so pushes do not
+# queue jobs when no GPU runner is online. Never runs fork PR code. No secrets.
 name: gpu
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 permissions:
   contents: read
 jobs:

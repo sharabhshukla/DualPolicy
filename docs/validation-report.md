@@ -111,7 +111,8 @@ Every timed mode was first validated numerically (gaps ≤ 2e-7).
 * **Convexity certification** of large non-diagonally-dominant Hessians uses
   Lanczos and may refuse a convex model rather than accept it unverified.
 * **CI**: the CPU workflow passes on GitHub (lint, dist, tests on 3.11/3.13). The
-  GPU workflow needs a self-hosted `gpu-trusted` runner. The release workflow
+  GPU workflow is manual-only (Actions → gpu → Run workflow) and needs a
+  self-hosted `gpu-trusted` runner. The release workflow
   published 0.2.0 from GitHub Release `v0.2.0` (build and CPU tests passed first).
 * **Release status**: on PyPI; the uploaded wheel and sdist have the same SHA-256
   as the locally verified files. A fresh environment installed
