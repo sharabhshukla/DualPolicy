@@ -1,0 +1,26 @@
+# Trusted GPU verification. Runs only on maintainer dispatch (or on pushes to main)
+# on a dedicated self-hosted runner labelled `gpu-trusted`. Never runs fork PR code.
+# No secrets are used.
+name: gpu
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  strict-gpu:
+    runs-on: [self-hosted, linux, gpu-trusted]
+    environment: gpu
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3.13 -m venv /tmp/dpgpu
+      - run: /tmp/dpgpu/bin/pip install build && /tmp/dpgpu/bin/python -m build --wheel
+      - run: /tmp/dpgpu/bin/pip install dist/*.whl "cuopt-cu13==26.10.*" pytest clarabel nvidia-ml-py --extra-index-url https://pypi.nvidia.com
+      - run: nvidia-smi && /tmp/dpgpu/bin/dualpolicy-doctor
+      - run: mkdir /tmp/gpurun && cp -r tests examples acceptance_newsvendor.py /tmp/gpurun/
+      - working-directory: /tmp/gpurun
+        run: /tmp/dpgpu/bin/python acceptance_newsvendor.py
+      # Strict: errors (does not skip) if cuOpt/GPU is unusable.
+      - working-directory: /tmp/gpurun
+        run: DUALPOLICY_REQUIRE_GPU=1 /tmp/dpgpu/bin/python -m pytest tests -p no:cacheprovider -ra

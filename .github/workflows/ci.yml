@@ -1,0 +1,48 @@
+# Untrusted (pull request) CI: CPU only, no secrets, GitHub-hosted runners.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install ruff mypy numpy scipy torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: ruff check src tests examples benchmarks acceptance_newsvendor.py
+      - run: ruff format --check src tests examples benchmarks acceptance_newsvendor.py
+      - run: mypy
+  dist:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install build twine
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - run: python -m build --wheel --outdir fromsdist dist/*.tar.gz
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist/ }
+  cpu-tests:
+    needs: dist
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      # Test the built wheel, not the checkout (no editable install).
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install dist/*.whl pytest clarabel
+      - run: python -m pip check
+      - run: mkdir /tmp/run && cp -r tests examples /tmp/run/ && cd /tmp/run && python -m pytest tests -m "not gpu" -p no:cacheprovider

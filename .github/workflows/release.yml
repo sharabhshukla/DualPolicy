@@ -1,0 +1,33 @@
+# Maintainer-controlled release via PyPI Trusted Publishing (OIDC). DISABLED:
+# the publish job is gated off until RELEASING.md blockers are resolved.
+name: release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (must exist and be protected)"
+        required: true
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.tag }}" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install build twine && python -m build && python -m twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist/ }
+  publish:
+    if: false  # publication not authorized; remove only after maintainer approval
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi          # protected environment with required reviewers
+    permissions:
+      id-token: write          # Trusted Publishing; no API tokens stored
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - uses: pypa/gh-action-pypi-publish@release/v1

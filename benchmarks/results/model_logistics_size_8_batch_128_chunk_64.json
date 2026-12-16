@@ -1,0 +1,111 @@
+{
+  "args": {
+    "model": "logistics",
+    "size": 8,
+    "batch": 128,
+    "chunk": 64,
+    "reps": 7,
+    "warmup": 1,
+    "seed": 0,
+    "max_single": 256,
+    "out": "benchmarks/results/model_logistics_size_8_batch_128_chunk_64.json"
+  },
+  "versions": {
+    "dualpolicy": "0.1.0a2",
+    "cuopt": "26.10.01",
+    "torch": "2.15.0+cu132",
+    "python": "3.13.11"
+  },
+  "hardware": {
+    "gpu": "NVIDIA RTX 500 Ada Generation Laptop GPU",
+    "cpu": "x86_64"
+  },
+  "problem_size": {
+    "variables": 64,
+    "equality_rows": 32,
+    "inequality_rows": 8,
+    "inputs": 18,
+    "targets": 16
+  },
+  "validation_scaled_cost_gap": 9.124899335322544e-08,
+  "validation_reuse_scaled_cost_gap": 4.63433824760697e-14,
+  "compile_s": 0.8010477719981282,
+  "first_call_s": 0.48480047100019874,
+  "modes": {
+    "one-at-a-time": {
+      "assemble_s": {
+        "median": 0.0004889449810434598,
+        "p95": 0.0005904921097680926
+      },
+      "solve_s": {
+        "median": 4.275602675967093,
+        "p95": 4.455194774887059
+      },
+      "extract_s": {
+        "median": 0.0767001529893605,
+        "p95": 0.07946263868943788
+      },
+      "backward_s": {
+        "median": 0.0006490790001407731,
+        "p95": 0.001039297699026065
+      },
+      "step_s": {
+        "median": 4.349800312000298,
+        "p95": 4.536164013900271
+      },
+      "throughput_scenarios_per_s": 29.426638194602077,
+      "solve_count_per_step": 128
+    },
+    "packed": {
+      "assemble_s": {
+        "median": 0.00013858999955118634,
+        "p95": 0.00034446309582563116
+      },
+      "solve_s": {
+        "median": 0.16946861499673105,
+        "p95": 0.1853267276987026
+      },
+      "extract_s": {
+        "median": 0.0017096059964387678,
+        "p95": 0.0026406720004160883
+      },
+      "backward_s": {
+        "median": 0.0006442749981943052,
+        "p95": 0.0011289620004390599
+      },
+      "step_s": {
+        "median": 0.17491101199993864,
+        "p95": 0.1894240689005528
+      },
+      "throughput_scenarios_per_s": 731.800694172674,
+      "solve_count_per_step": 2
+    },
+    "packed+reuse": {
+      "assemble_s": {
+        "median": 0.00013614899944514036,
+        "p95": 0.00016086659998109097
+      },
+      "solve_s": {
+        "median": 0.11618496699884417,
+        "p95": 0.1286390867015143
+      },
+      "extract_s": {
+        "median": 0.0016493889997946098,
+        "p95": 0.0016679235006449745
+      },
+      "backward_s": {
+        "median": 0.0006567780001205392,
+        "p95": 0.000674911700116354
+      },
+      "step_s": {
+        "median": 0.12013059699893347,
+        "p95": 0.13260218399955193
+      },
+      "throughput_scenarios_per_s": 1065.5070664564864,
+      "solve_count_per_step": 2
+    }
+  },
+  "peak_rss_mb": 1381.875,
+  "gpu_used_mb_device_wide": 477.125,
+  "sample_count": 7
+}

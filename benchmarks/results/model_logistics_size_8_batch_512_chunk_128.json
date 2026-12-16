@@ -1,0 +1,90 @@
+{
+  "args": {
+    "model": "logistics",
+    "size": 8,
+    "batch": 512,
+    "chunk": 128,
+    "reps": 7,
+    "warmup": 1,
+    "seed": 0,
+    "max_single": 256,
+    "out": "benchmarks/results/model_logistics_size_8_batch_512_chunk_128.json"
+  },
+  "versions": {
+    "dualpolicy": "0.1.0a2",
+    "cuopt": "26.10.01",
+    "torch": "2.15.0+cu132",
+    "python": "3.13.11"
+  },
+  "hardware": {
+    "gpu": "NVIDIA RTX 500 Ada Generation Laptop GPU",
+    "cpu": "x86_64"
+  },
+  "problem_size": {
+    "variables": 64,
+    "equality_rows": 32,
+    "inequality_rows": 8,
+    "inputs": 18,
+    "targets": 16
+  },
+  "validation_scaled_cost_gap": 1.3484787203000384e-07,
+  "validation_reuse_scaled_cost_gap": 1.018885852357151e-13,
+  "compile_s": 0.8510189389999141,
+  "first_call_s": 0.8973470069977338,
+  "modes": {
+    "one-at-a-time": {
+      "skipped": "batch > --max-single (256)"
+    },
+    "packed": {
+      "assemble_s": {
+        "median": 0.00021006199312978424,
+        "p95": 0.0005271564023132667
+      },
+      "solve_s": {
+        "median": 0.4527005170020857,
+        "p95": 0.4655931405013689
+      },
+      "extract_s": {
+        "median": 0.004099473997484893,
+        "p95": 0.007081801298409117
+      },
+      "backward_s": {
+        "median": 0.000565120000828756,
+        "p95": 0.0008437401007540756
+      },
+      "step_s": {
+        "median": 0.46073263899961603,
+        "p95": 0.47380469030176753
+      },
+      "throughput_scenarios_per_s": 1111.2735601100462,
+      "solve_count_per_step": 4
+    },
+    "packed+reuse": {
+      "assemble_s": {
+        "median": 0.0002675720024853945,
+        "p95": 0.0003090902020630892
+      },
+      "solve_s": {
+        "median": 0.2684608149975247,
+        "p95": 0.2881944109016331
+      },
+      "extract_s": {
+        "median": 0.004735571998025989,
+        "p95": 0.0054335188022378135
+      },
+      "backward_s": {
+        "median": 0.0006878059975861106,
+        "p95": 0.0007000549001531908
+      },
+      "step_s": {
+        "median": 0.27643082899885485,
+        "p95": 0.2957232978002139
+      },
+      "throughput_scenarios_per_s": 1852.1812558110912,
+      "solve_count_per_step": 4
+    }
+  },
+  "peak_rss_mb": 1401.81640625,
+  "gpu_used_mb_device_wide": 481.125,
+  "sample_count": 7
+}
